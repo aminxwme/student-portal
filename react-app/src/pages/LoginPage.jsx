@@ -1,9 +1,19 @@
+
+import LoginForm from '../components/LoginForm.jsx'
+import { useAuthStore } from '../store/authStore.js'
+import { Navigate } from 'react-router-dom'
+
 function LoginPage() {
+  const user = useAuthStore((state) => state.user)
+
+  if (user) {
+    return <Navigate to="/" replace />
+  }
+
   return (
-    <div>
-      <h1>Авторизация</h1>
-      {/* TODO: форма логина/пароля.*/}
-    </div>
+    <main>
+      <LoginForm />
+    </main>
   )
 }
 
