@@ -1,5 +1,10 @@
 
 import { useState } from 'react'
+import { Text } from '@consta/uikit/Text'
+import { Card } from '@consta/uikit/Card'
+import { Button } from '@consta/uikit/Button'
+import { TextField } from '@consta/uikit/TextField'
+
 import WorksManager from '../components/WorksManager.jsx'
 import useUserStore from '../store/userStore.js'
 
@@ -21,31 +26,48 @@ function HomePage() {
 
   return (
     <main>
-      <h1>Личный кабинет студента</h1>
+      <Text size="2xl" weight="bold">
+        Личный кабинет студента
+      </Text>
 
-      <section>
-        <h2>Профиль</h2>
+      <Card verticalSpace="m" horizontalSpace="m">
+        <Text size="xl" weight="semibold">
+          Профиль студента
+        </Text>
 
         {editing ? (
           <>
-            <input value={name} onChange={(e) => setName(e.target.value)} />
-            <input value={email} onChange={(e) => setEmail(e.target.value)} />
+            <TextField
+              label="ФИО"
+              value={name}
+              onChange={setName}
+            />
 
-            <button onClick={saveProfile}>Сохранить</button>
+            <TextField
+              label="Email"
+              value={email}
+              onChange={setEmail}
+            />
+
+            <Button
+              label="Сохранить"
+              onClick={saveProfile}
+            />
           </>
         ) : (
           <>
-            <p>ФИО: {user.fullName}</p>
-            <p>Группа: {user.group}</p>
-            <p>Курс: {user.course}</p>
-            <p>Email: {user.email}</p>
+            <Text>ФИО: {user.fullName}</Text>
+            <Text>Группа: {user.group}</Text>
+            <Text>Курс: {user.course}</Text>
+            <Text>Email: {user.email}</Text>
 
-            <button onClick={() => setEditing(true)}>
-              Редактировать профиль
-            </button>
+            <Button
+              label="Редактировать профиль"
+              onClick={() => setEditing(true)}
+            />
           </>
         )}
-      </section>
+      </Card>
 
       <WorksManager />
     </main>

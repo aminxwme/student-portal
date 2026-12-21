@@ -1,6 +1,9 @@
 
 import { useState } from 'react'
 import { useAuthStore } from '../store/authStore.js'
+import { Text } from '@consta/uikit/Text'
+import { TextField } from '@consta/uikit/TextField'
+import { Button } from '@consta/uikit/Button'
 
 function LoginForm() {
   const login = useAuthStore((state) => state.login)
@@ -22,25 +25,35 @@ function LoginForm() {
 
   return (
     <form onSubmit={handleLogin}>
-      <h2>Вход в StudyTrack</h2>
+      <Text size="2xl" weight="bold">
+        Вход в StudyTrack
+      </Text>
 
-      <input
+      <TextField
         type="text"
         placeholder="Логин"
         value={username}
-        onChange={(e) => setUsername(e.target.value)}
+        onChange={setUsername}
       />
 
-      <input
+      <TextField
         type="password"
         placeholder="Пароль"
         value={password}
-        onChange={(e) => setPassword(e.target.value)}
+        onChange={setPassword}
       />
 
-      <button type="submit">Войти</button>
+      <Button
+        type="submit"
+        label="Войти"
+        width="full"
+      />
 
-      {error && <p>{error}</p>}
+      {error && (
+        <Text view="alert" size="s">
+          {error}
+        </Text>
+      )}
     </form>
   )
 }

@@ -1,5 +1,11 @@
 
 import { useState } from 'react'
+import { Text } from '@consta/uikit/Text'
+import { Card } from '@consta/uikit/Card'
+import { Button } from '@consta/uikit/Button'
+import { TextField } from '@consta/uikit/TextField'
+import { Select } from '@consta/uikit/Select'
+
 import useSubjectsStore from '../store/subjectsStore'
 
 function WorksManager() {
@@ -10,6 +16,14 @@ function WorksManager() {
 
   const [title, setTitle] = useState('')
   const [subjectId, setSubjectId] = useState(1)
+
+  const subjectOptions = subjects.map((subject) => ({
+    label: subject.name,
+    id: subject.id,
+  }))
+
+  const selectedSubject =
+    subjectOptions.find((subject) => subject.id === subjectId) || null
 
   const handleAdd = () => {
     if (!title.trim()) return
@@ -25,60 +39,87 @@ function WorksManager() {
   }
 
   return (
-    <div>
-      <h1>Управление учебными работами</h1>
+    <main>
+      <Text size="2xl" weight="bold">
+        Управление учебными работами
+      </Text>
 
-      <select
-        value={subjectId}
-        onChange={(e) => setSubjectId(Number(e.target.value))}
-      >
-        {subjects.map((subject) => (
-          <option key={subject.id} value={subject.id}>
-            {subject.name}
-          </option>
-        ))}
-      </select>
+      <Card verticalSpace="m" horizontalSpace="m">
+        <Text size="l" weight="semibold">
+          Добавить новую работу
+        </Text>
 
-      <input
-        value={title}
-        onChange={(e) => setTitle(e.target.value)}
-        placeholder="Название работы"
-      />
+        <Select
+          items={subjectOptions}
+          value={selectedSubject}
+          onChange={({ value }) => setSubjectId(value.id)}
+          label="Учебный предмет"
+          getItemLabel={(item) => item.label}
+          getItemKey={(item) => item.id}
+        />
 
-      <button onClick={handleAdd}>Добавить работу</button>
+        <TextField
+          value={title}
+          onChange={setTitle}
+          placeholder="Название работы"
+          label="Название работы"
+        />
+
+        <Button
+          label="Добавить работу"
+          onClick={handleAdd}
+          disabled={!title.trim() || !selectedSubject}
+        />
+      </Card>
 
       {subjects.map((subject) => (
-        <section key={subject.id}>
-          <h2>{subject.name}</h2>
+        <Card
+          key={subject.id}
+          verticalSpace="m"
+          horizontalSpace="m"
+        >
+          <Text size="xl" weight="semibold">
+            {subject.name}
+          </Text>
 
           {subject.works.map((work) => (
-            <div key={work.id}>
-              <span>
-               {work.title} — {work.earnedPoints}/{work.maxPoints} баллов
-  {' | Статус: '}
-  {work.status === 'planned' ? 'Запланирована' : 'Выполнена'}
-              </span>
+            <Card
+              key={work.id}
+              verticalSpace="s"
+              horizontalSpace="s"
+            >
+              <Text weight="semibold">
+                {work.title}
+              </Text>
 
-              <button
+              <Text>
+                Баллы: {work.earnedPoints}/{work.maxPoints}
+              </Text>
+
+              <Text>
+                Статус: {work.status === 'planned' ? 'Запланирована' : 'Выполнена'}
+              </Text>
+
+              <Button
+                label="Изменить статус"
+                view="secondary"
                 onClick={() =>
                   updateWork(subject.id, work.id, {
                     status: work.status === 'planned' ? 'completed' : 'planned',
                   })
                 }
-              >
-                Изменить статус
-              </button>
+              />
 
-              <button
+              <Button
+                label="Удалить"
+                view="alert"
                 onClick={() => deleteWork(subject.id, work.id)}
-              >
-                Удалить
-              </button>
-            </div>
+              />
+            </Card>
           ))}
-        </section>
+        </Card>
       ))}
-    </div>
+    </main>
   )
 }
 
