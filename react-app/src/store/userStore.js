@@ -4,7 +4,7 @@ import { create } from 'zustand'
 const useUserStore = create((set) => ({
   user: {
     id: 1,
-    fullName: 'Амина',
+    fullName: 'Мария',
     group: 'ИСТ-252',
     course: 2,
     email: 'student@example.com',
@@ -22,7 +22,7 @@ const useUserStore = create((set) => ({
     set({
       user: {
         id: 1,
-        fullName: 'Амина',
+        fullName: 'Мария',
         group: 'ИСТ-252',
         course: 2,
         email: 'student@example.com',
