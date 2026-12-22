@@ -1,5 +1,4 @@
-
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Text } from '@consta/uikit/Text'
 import { Card } from '@consta/uikit/Card'
 import { Button } from '@consta/uikit/Button'
@@ -13,7 +12,13 @@ function WorksManager() {
   const addWork = useSubjectsStore((state) => state.addWork)
   const updateWork = useSubjectsStore((state) => state.updateWork)
   const deleteWork = useSubjectsStore((state) => state.deleteWork)
+const fetchWorks = useSubjectsStore((state) => state.fetchWorks)
+const loading = useSubjectsStore((state) => state.loading)
+const error = useSubjectsStore((state) => state.error)
 
+useEffect(() => {
+  fetchWorks()
+}, [fetchWorks])
   const [title, setTitle] = useState('')
   const [subjectId, setSubjectId] = useState(1)
 
@@ -40,6 +45,13 @@ function WorksManager() {
 
   return (
     <main>
+            {loading && (
+        <Text>Загрузка учебных работ...</Text>
+      )}
+
+      {error && (
+        <Text view="alert">{error}</Text>
+      )}
       <Text size="2xl" weight="bold">
         Управление учебными работами
       </Text>
@@ -52,7 +64,7 @@ function WorksManager() {
         <Select
           items={subjectOptions}
           value={selectedSubject}
-          onChange={({ value }) => setSubjectId(value.id)}
+          onChange={(value) => setSubjectId(value.id)}
           label="Учебный предмет"
           getItemLabel={(item) => item.label}
           getItemKey={(item) => item.id}

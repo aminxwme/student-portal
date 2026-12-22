@@ -11,15 +11,36 @@ function LoginForm() {
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
+  const [loading, setLoading] = useState(false)
 
-  const handleLogin = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault()
+    setError('')
+    setLoading(true)
 
-    if (username === 'demo' && password === 'demo123') {
-      login({ name: 'Демо Пользователь' })
-      setError('')
-    } else {
-      setError('Неверный логин или пароль')
+    try {
+      const response = await fetch('http://localhost:3001/api/login', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          login: username,
+          password,
+        }),
+      })
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        throw new Error(data.message || 'Ошибка авторизации')
+      }
+
+      login(data.user)
+    } catch (error) {
+      setError(error.message || 'Не удалось подключиться к серверу')
+    } finally {
+      setLoading(false)
     }
   }
 
@@ -45,8 +66,9 @@ function LoginForm() {
 
       <Button
         type="submit"
-        label="Войти"
+        label={loading ? 'Вход...' : 'Войти'}
         width="full"
+        disabled={loading}
       />
 
       {error && (

@@ -1,0 +1,36 @@
+{
+  "works": [
+    {
+      "id": 3,
+      "subjectId": 2,
+      "title": "Лабораторные работы",
+      "maxPoints": 40,
+      "earnedPoints": 20,
+      "status": "completed"
+    },
+    {
+      "id": 4,
+      "subjectId": 1,
+      "title": "тест",
+      "maxPoints": 20,
+      "earnedPoints": 0,
+      "status": "planned"
+    },
+    {
+      "id": 5,
+      "subjectId": 2,
+      "title": "лаба 1 ",
+      "maxPoints": 20,
+      "earnedPoints": 0,
+      "status": "planned"
+    },
+    {
+      "id": 6,
+      "subjectId": 1,
+      "title": "проверка сохранения",
+      "maxPoints": 20,
+      "earnedPoints": 0,
+      "status": "planned"
+    }
+  ]
+}
