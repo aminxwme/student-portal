@@ -1,9 +1,5 @@
 
 import { useState } from 'react'
-import { Text } from '@consta/uikit/Text'
-import { Card } from '@consta/uikit/Card'
-import { Button } from '@consta/uikit/Button'
-import { TextField } from '@consta/uikit/TextField'
 
 import WorksManager from '../components/WorksManager.jsx'
 import useUserStore from '../store/userStore.js'
@@ -25,52 +21,87 @@ function HomePage() {
   }
 
   return (
-    <main>
-      <Text size="2xl" weight="bold">
-        Личный кабинет студента
-      </Text>
+    <div className="content-area">
+      <main className="main-container">
 
-      <Card verticalSpace="m" horizontalSpace="m">
-        <Text size="xl" weight="semibold">
-          Профиль студента
-        </Text>
+        <section className="page-head">
+          <div>
+            <h1>Моя успеваемость</h1>
+            <p className="muted">
+              Добро пожаловать в StudyTrack!
+              Здесь вы можете следить за своими учебными результатами.
+            </p>
+          </div>
+        </section>
 
-        {editing ? (
-          <>
-            <TextField
-              label="ФИО"
-              value={name}
-              onChange={setName}
-            />
+        <section className="panel">
+          <div className="section-row">
+            <h2>Профиль студента</h2>
 
-            <TextField
-              label="Email"
-              value={email}
-              onChange={setEmail}
-            />
+            {!editing && (
+              <button
+                className="btn"
+                onClick={() => setEditing(true)}
+              >
+                Редактировать
+              </button>
+            )}
+          </div>
 
-            <Button
-              label="Сохранить"
-              onClick={saveProfile}
-            />
-          </>
-        ) : (
-          <>
-            <Text>ФИО: {user.fullName}</Text>
-            <Text>Группа: {user.group}</Text>
-            <Text>Курс: {user.course}</Text>
-            <Text>Email: {user.email}</Text>
+          {editing ? (
+            <div className="side-stack">
+              <label>
+                ФИО
+                <input
+                  type="text"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                />
+              </label>
 
-            <Button
-              label="Редактировать профиль"
-              onClick={() => setEditing(true)}
-            />
-          </>
-        )}
-      </Card>
+              <label>
+                Email
+                <input
+                  type="text"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                />
+              </label>
 
-      <WorksManager />
-    </main>
+              <div className="section-row">
+                <button
+                  className="btn btn-primary"
+                  onClick={saveProfile}
+                >
+                  Сохранить
+                </button>
+
+                <button
+                  className="btn"
+                  onClick={() => {
+                    setName(user.fullName)
+                    setEmail(user.email)
+                    setEditing(false)
+                  }}
+                >
+                  Отмена
+                </button>
+              </div>
+            </div>
+          ) : (
+            <div className="side-stack">
+              <p><strong>ФИО:</strong> {user.fullName}</p>
+              <p><strong>Группа:</strong> {user.group}</p>
+              <p><strong>Курс:</strong> {user.course}</p>
+              <p><strong>Email:</strong> {user.email}</p>
+            </div>
+          )}
+        </section>
+
+        <WorksManager />
+
+      </main>
+    </div>
   )
 }
 

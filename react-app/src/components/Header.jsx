@@ -1,8 +1,6 @@
 
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuthStore } from '../store/authStore.js'
-import { Button } from '@consta/uikit/Button'
-import { Text } from '@consta/uikit/Text'
 
 function Header() {
   const user = useAuthStore((state) => state.user)
@@ -14,31 +12,34 @@ function Header() {
     navigate('/login')
   }
 
+  if (!user) return null
+
   return (
-    <header>
-      <Text size="2xl" weight="bold">
-        StudyTrack
-      </Text>
+    <header className="topbar">
+      <div className="topbar-left">
+        <strong>StudyTrack</strong>
 
-      {user ? (
-        <>
-          <nav>
-            <Link to="/">Главная</Link>
-            {' | '}
-            <Link to="/subjects">Мои предметы</Link>
-          </nav>
+        <nav className="top-tabs">
+          <Link className="top-tab" to="/">
+            Главная
+          </Link>
 
-          <Text>Здравствуйте, {user.name}!</Text>
+          <Link className="top-tab" to="/subjects">
+            Предметы
+          </Link>
+        </nav>
+      </div>
 
-          <Button
-            label="Выйти"
-            view="secondary"
-            onClick={handleLogout}
-          />
-        </>
-      ) : (
-        <Text>Вы не авторизованы</Text>
-      )}
+      <div className="topbar-right">
+        <span>Здравствуйте, {user.name}!</span>
+
+        <button
+          className="btn btn-ghost"
+          onClick={handleLogout}
+        >
+          Выйти
+        </button>
+      </div>
     </header>
   )
 }

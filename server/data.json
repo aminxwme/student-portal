@@ -1,35 +1,122 @@
 {
   "works": [
     {
-      "id": 3,
-      "subjectId": 2,
-      "title": "Лабораторные работы",
-      "maxPoints": 40,
-      "earnedPoints": 20,
-      "status": "completed"
-    },
-    {
-      "id": 4,
-      "subjectId": 1,
-      "title": "тест",
-      "maxPoints": 20,
-      "earnedPoints": 0,
-      "status": "planned"
-    },
-    {
       "id": 5,
       "subjectId": 2,
-      "title": "лаба 1 ",
-      "maxPoints": 20,
-      "earnedPoints": 0,
-      "status": "planned"
+      "title": "Лабораторная работа №1",
+      "earnedPoints": 15,
+      "status": "completed"
     },
     {
       "id": 6,
       "subjectId": 1,
-      "title": "проверка сохранения",
-      "maxPoints": 20,
+      "title": "Тест по физической подготовке",
+      "earnedPoints": 25,
+      "status": "planned"
+    },
+    {
+      "id": 7,
+      "subjectId": 2,
+      "title": "Лабораторная работа №2",
+      "earnedPoints": 49,
+      "status": "planned"
+    },
+    {
+      "id": 8,
+      "subjectId": 3,
+      "title": "Контрольная работа №1",
+      "earnedPoints": 20,
+      "status": "completed"
+    },
+    {
+      "id": 9,
+      "subjectId": 3,
+      "title": "Практические задания",
+      "earnedPoints": 18,
+      "status": "planned"
+    },
+    {
+      "id": 10,
+      "subjectId": 4,
+      "title": "Лабораторная работа №1",
+      "earnedPoints": 45,
+      "status": "completed"
+    },
+    {
+      "id": 11,
+      "subjectId": 4,
+      "title": "Практическое задание",
+      "earnedPoints": 39,
+      "status": "planned"
+    },
+    {
+      "id": 12,
+      "subjectId": 5,
+      "title": "Тест по грамматике",
+      "earnedPoints": 30,
+      "status": "completed"
+    },
+    {
+      "id": 13,
+      "subjectId": 5,
+      "title": "Устное задание",
+      "earnedPoints": 22,
+      "status": "planned"
+    },
+    {
+      "id": 14,
+      "subjectId": 6,
+      "title": "Лабораторная работа №1",
+      "earnedPoints": 35,
+      "status": "completed"
+    },
+    {
+      "id": 15,
+      "subjectId": 6,
+      "title": "Практическая работа",
+      "earnedPoints": 30,
+      "status": "planned"
+    },
+    {
+      "id": 16,
+      "subjectId": 7,
+      "title": "Тест по истории",
+      "earnedPoints": 50,
+      "status": "completed"
+    },
+    {
+      "id": 17,
+      "subjectId": 7,
+      "title": "Реферат",
+      "earnedPoints": 40,
+      "status": "planned"
+    },
+    {
+      "id": 18,
+      "subjectId": 8,
+      "title": "Контрольная работа",
+      "earnedPoints": 20,
+      "status": "completed"
+    },
+    {
+      "id": 19,
+      "subjectId": 8,
+      "title": "Лабораторная работа",
       "earnedPoints": 0,
+      "status": "planned"
+    },
+    {
+      "id": 20,
+      "subjectId": 4,
+      "title": "лаба",
+      "earnedPoints": 15,
+      "status": "planned"
+    },
+    {
+      "id": 21,
+      "subjectId": 1,
+      "title": "нормативы",
+      "earnedPoints": 35,
       "status": "planned"
     }
   ]

@@ -1,46 +1,30 @@
 
 import { useState } from 'react'
-import { useAuthStore } from '../store/authStore.js'
+import { useAuthStore } from '../store/authStore'
 import { Text } from '@consta/uikit/Text'
 import { TextField } from '@consta/uikit/TextField'
 import { Button } from '@consta/uikit/Button'
 
 function LoginForm() {
   const login = useAuthStore((state) => state.login)
+  const loading = useAuthStore((state) => state.loading)
+  const error = useAuthStore((state) => state.error)
+  const clearError = useAuthStore((state) => state.clearError)
 
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
-  const [error, setError] = useState('')
-  const [loading, setLoading] = useState(false)
 
   const handleLogin = async (e) => {
     e.preventDefault()
-    setError('')
-    setLoading(true)
 
-    try {
-      const response = await fetch('http://localhost:3001/api/login', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          login: username,
-          password,
-        }),
-      })
+    if (!username.trim() || !password.trim()) {
+      return
+    }
 
-      const data = await response.json()
+    const success = await login(username, password)
 
-      if (!response.ok) {
-        throw new Error(data.message || 'Ошибка авторизации')
-      }
-
-      login(data.user)
-    } catch (error) {
-      setError(error.message || 'Не удалось подключиться к серверу')
-    } finally {
-      setLoading(false)
+    if (!success) {
+      return
     }
   }
 
@@ -54,21 +38,27 @@ function LoginForm() {
         type="text"
         placeholder="Логин"
         value={username}
-        onChange={setUsername}
+        onChange={(value) => {
+          setUsername(value)
+          clearError()
+        }}
       />
 
       <TextField
         type="password"
         placeholder="Пароль"
         value={password}
-        onChange={setPassword}
+        onChange={(value) => {
+          setPassword(value)
+          clearError()
+        }}
       />
 
       <Button
         type="submit"
         label={loading ? 'Вход...' : 'Войти'}
         width="full"
-        disabled={loading}
+        disabled={loading || !username.trim() || !password.trim()}
       />
 
       {error && (

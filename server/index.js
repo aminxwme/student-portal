@@ -34,21 +34,30 @@ app.get('/api/works', (req, res) => {
 // Добавление учебной работы
 app.post('/api/works', (req, res) => {
   const data = readData()
-  const { subjectId, title, maxPoints, earnedPoints, status } = req.body
+  const { subjectId, title, earnedPoints, status } = req.body
 
-  if (!title || !Number.isFinite(Number(maxPoints))) {
-    return res.status(400).json({ message: 'Некорректные данные работы' })
+  const subjectNumber = Number(subjectId)
+  const earnedNumber = Number(earnedPoints)
+
+  if (
+    !title?.trim() ||
+    !Number.isInteger(subjectNumber) ||
+    !Number.isFinite(earnedNumber) ||
+    earnedNumber < 0
+  ) {
+    return res.status(400).json({
+      message: 'Некорректные данные работы',
+    })
   }
 
   const newWork = {
     id: data.works.length
       ? Math.max(...data.works.map((work) => work.id)) + 1
       : 1,
-    subjectId: Number(subjectId),
-    title,
-    maxPoints: Number(maxPoints),
-    earnedPoints: Number(earnedPoints) || 0,
-    status: status || 'planned'
+    subjectId: subjectNumber,
+    title: title.trim(),
+    earnedPoints: earnedNumber,
+    status: status || 'planned',
   }
 
   data.works.push(newWork)
@@ -70,7 +79,7 @@ app.put('/api/works/:id', (req, res) => {
   data.works[index] = {
     ...data.works[index],
     ...req.body,
-    id
+    id,
   }
 
   saveData(data)
@@ -92,12 +101,41 @@ app.delete('/api/works/:id', (req, res) => {
 
   res.json({
     message: 'Работа удалена',
-    work: deletedWork
+    work: deletedWork,
   })
 })
+
+// Частичное изменение учебной работы
+app.patch('/api/works/:id', (req, res) => {
+  const data = readData()
+  const id = Number(req.params.id)
+  const index = data.works.findIndex((work) => work.id === id)
+
+  if (index === -1) {
+    return res.status(404).json({
+      message: 'Работа не найдена',
+    })
+  }
+
+  data.works[index] = {
+    ...data.works[index],
+    ...req.body,
+    id,
+  }
+
+  saveData(data)
+  res.json(data.works[index])
+})
+
 // Авторизация пользователя
 app.post('/api/login', (req, res) => {
   const { login, password } = req.body
+
+  if (!login || !password) {
+    return res.status(400).json({
+      message: 'Заполните логин и пароль',
+    })
+  }
 
   if (login === 'demo' && password === 'demo123') {
     return res.json({
@@ -111,6 +149,7 @@ app.post('/api/login', (req, res) => {
     message: 'Неверный логин или пароль',
   })
 })
+
 app.listen(PORT, () => {
   console.log(`StudyTrack server запущен: http://localhost:${PORT}`)
 })

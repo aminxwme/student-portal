@@ -1,5 +1,6 @@
 
 import { create } from 'zustand'
+import * as api from '../services/api'
 
 const initialSubjects = [
   {
@@ -18,42 +19,82 @@ const initialSubjects = [
     threshold: 60,
     works: [],
   },
+  {
+    id: 3,
+    name: 'Математика',
+    type: 'pass',
+    semesterId: 1,
+    threshold: 60,
+    works: [],
+  },
+  {
+    id: 4,
+    name: 'Базы данных',
+    type: 'graded',
+    semesterId: 1,
+    threshold: 60,
+    works: [],
+  },
+  {
+    id: 5,
+    name: 'Английский',
+    type: 'pass',
+    semesterId: 1,
+    threshold: 60,
+    works: [],
+  },
+  {
+    id: 6,
+    name: 'Программирование',
+    type: 'graded',
+    semesterId: 1,
+    threshold: 60,
+    works: [],
+  },
+  {
+    id: 7,
+    name: 'История',
+    type: 'graded',
+    semesterId: 1,
+    threshold: 60,
+    works: [],
+  },
+  {
+    id: 8,
+    name: 'Физика',
+    type: 'graded',
+    semesterId: 1,
+    threshold: 60,
+    works: [],
+  },
 ]
 
-const API_URL = 'http://localhost:3001/api/works'
-
-const useSubjectsStore = create((set, get) => ({
+const useSubjectsStore = create((set) => ({
   subjects: initialSubjects,
   loading: false,
   error: null,
 
-  // Загрузка работ с сервера
+  // Загрузка учебных работ
   fetchWorks: async () => {
     set({ loading: true, error: null })
 
     try {
-      const response = await fetch(API_URL)
-
-      if (!response.ok) {
-        throw new Error('Не удалось загрузить работы')
-      }
-
-      const works = await response.json()
+      const works = await api.getWorks()
 
       set((state) => ({
-  subjects: state.subjects.map((subject) => ({
-    ...subject,
-    works: works.filter(
-      (work) => Number(work.subjectId) === subject.id
-    ),
-  })),
-  loading: false,
-  error: null,
-}))
+        subjects: state.subjects.map((subject) => ({
+          ...subject,
+          works: works.filter(
+            (work) => Number(work.subjectId) === subject.id
+          ),
+        })),
+        loading: false,
+        error: null,
+      }))
     } catch (error) {
       set({
         loading: false,
-        error: 'Не удалось подключиться к серверу. Проверьте, запущен ли сервер.',
+        error: error.message,
       })
     }
   },
@@ -63,46 +104,32 @@ const useSubjectsStore = create((set, get) => ({
     try {
       set({ error: null })
 
-      const response = await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...work, subjectId }),
+      const newWork = await api.createWork({
+        ...work,
+        subjectId,
       })
-
-      if (!response.ok) {
-        throw new Error('Не удалось добавить работу')
-      }
-
-      const newWork = await response.json()
 
       set((state) => ({
         subjects: state.subjects.map((subject) =>
           subject.id === subjectId
-            ? { ...subject, works: [...subject.works, newWork] }
+            ? {
+                ...subject,
+                works: [...subject.works, newWork],
+              }
             : subject
         ),
       }))
     } catch (error) {
-      set({ error: 'Не удалось добавить работу. Проверьте соединение с сервером.' })
+      set({ error: error.message })
     }
   },
 
-  // Изменение работы
+  // Полное редактирование работы
   updateWork: async (subjectId, workId, updatedData) => {
     try {
       set({ error: null })
 
-      const response = await fetch(`${API_URL}/${workId}`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(updatedData),
-      })
-
-      if (!response.ok) {
-        throw new Error('Не удалось изменить работу')
-      }
-
-      const updatedWork = await response.json()
+      const updatedWork = await api.updateWork(workId, updatedData)
 
       set((state) => ({
         subjects: state.subjects.map((subject) =>
@@ -117,7 +144,31 @@ const useSubjectsStore = create((set, get) => ({
         ),
       }))
     } catch (error) {
-      set({ error: 'Не удалось изменить работу. Проверьте соединение с сервером.' })
+      set({ error: error.message })
+    }
+  },
+
+  // Изменение только статуса через PATCH
+  setWorkStatus: async (subjectId, workId, status) => {
+    try {
+      set({ error: null })
+
+      const updatedWork = await api.updateWorkStatus(workId, status)
+
+      set((state) => ({
+        subjects: state.subjects.map((subject) =>
+          subject.id === subjectId
+            ? {
+                ...subject,
+                works: subject.works.map((work) =>
+                  work.id === workId ? updatedWork : work
+                ),
+              }
+            : subject
+        ),
+      }))
+    } catch (error) {
+      set({ error: error.message })
     }
   },
 
@@ -126,26 +177,22 @@ const useSubjectsStore = create((set, get) => ({
     try {
       set({ error: null })
 
-      const response = await fetch(`${API_URL}/${workId}`, {
-        method: 'DELETE',
-      })
-
-      if (!response.ok) {
-        throw new Error('Не удалось удалить работу')
-      }
+      await api.deleteWork(workId)
 
       set((state) => ({
         subjects: state.subjects.map((subject) =>
           subject.id === subjectId
             ? {
                 ...subject,
-                works: subject.works.filter((work) => work.id !== workId),
+                works: subject.works.filter(
+                  (work) => work.id !== workId
+                ),
               }
             : subject
         ),
       }))
     } catch (error) {
-      set({ error: 'Не удалось удалить работу. Проверьте соединение с сервером.' })
+      set({ error: error.message })
     }
   },
 }))
